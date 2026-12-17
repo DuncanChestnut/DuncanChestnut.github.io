@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "webpack serve --config ./src/client/webpack.dev.js",
     "build": "webpack --config ./src/client/webpack.prod.js",
-    "start": "node ./server.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "deploy": "npm run build && gh-pages -d ./dist/client"
   },
@@ -14,23 +13,20 @@
     "type": "git",
     "url": "git@github.com:DuncanChestnut/DuncanChestnut.github.io.git"
   },
-  "keywords": [
-    "threejs"
-  ],
+  "keywords": [],
   "bugs": {
     "url": "https://github.com/DuncanChestnut/DuncanChestnut.github.io/issues"
   },
   "homepage": "https://github.com/DuncanChestnut/DuncanChestnut.github.io#readme",
   "author": "Duncan Chestnut",
   "license": "MIT",
-  "dependencies": {
-    "express": "^4.18.2",
-    "three": "^0.157.0",
-    "webpack": "^5.106.2"
+  "engines": {
+    "node": ">=20"
   },
   "devDependencies": {
     "copy-webpack-plugin": "^14.0.0",
     "gh-pages": "^6.3.0",
+    "webpack": "^5.106.2",
     "webpack-cli": "^7.0.2",
     "webpack-dev-server": "^5.2.3"
   }
