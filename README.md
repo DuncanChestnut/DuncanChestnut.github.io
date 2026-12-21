@@ -13,18 +13,59 @@ Check it out here:
 
 ```
 .
-├── public/               # Static site source (HTML, CSS, assets)
-│   ├── index.html
-│   ├── *.html
-│   └── assets/
-├── src/client/           # Webpack configs + JS entry point
-│   ├── main.js           # JS entry point (empty for now — future home of Three.js)
-│   ├── webpack.dev.js
-│   └── webpack.prod.js
-├── .devcontainer/        # Dev container definition (Node 20)
-├── .github/workflows/    # CI: auto-deploys on push to master
-└── dist/                 # Build output (generated, git-ignored)
+├── src/
+│   ├── partials/            # Reusable HTML fragments (navbar, header, footer, head, github icon)
+│   ├── templates/           # One thin template per page (front matter + content)
+│   ├── build-templates.js   # Compiles templates + partials into public/*.html
+│   └── client/              # Webpack configs + JS entry point
+│       ├── main.js          # JS entry point (empty for now — future home of Three.js)
+│       ├── webpack.dev.js
+│       └── webpack.prod.js
+├── public/                  # Generated HTML + static assets (HTML is git-ignored)
+│   ├── *.html               # Compiled output of src/templates/
+│   └── assets/              # CSS, images, favicons (tracked in git)
+├── .devcontainer/           # Dev container definition (Node 20)
+├── .github/workflows/       # CI: auto-deploys on push to master
+└── dist/                    # Build output (generated, git-ignored)
 ```
+
+---
+
+## 🧩 Templating
+
+Pages are authored as thin templates in `src/templates/` and compiled into
+`public/*.html` by `src/build-templates.js` (runs automatically via the
+`predev`/`prebuild` npm hooks — you never need to run it manually).
+
+Each template starts with a front matter block that drives the shared
+partials:
+
+```html
+---
+title: Home                      # <title> and og:title suffix
+bannerTitle: Duncan Chestnut     # Banner <h1> (defaults to title)
+subtitle: Computer Science & ... # Banner <h2>
+description: ...                 # Meta description + og/twitter description
+active: index                    # Which nav link gets class="active"
+header: home                     # Optional: adds the "home" header modifier class
+---
+{{> head}}
+{{> navbar}}
+{{> header}}
+
+    <div class="content-container">
+        <!-- page content -->
+    </div>
+
+{{> footer}}
+```
+
+Shared fragments live in `src/partials/` and are included with
+`{{> partial-name}}` syntax. To add a page: create a template in
+`src/templates/`, add it to the navbar partial, and rebuild.
+
+> **Note:** `public/*.html` files are generated artifacts and git-ignored.
+> Edit `src/templates/` instead — changes there survive rebuilds.
 
 ---
 

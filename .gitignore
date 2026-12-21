@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Generated HTML (compiled from src/templates by src/build-templates.js)
+public/*.html
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
