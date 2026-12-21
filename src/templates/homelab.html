@@ -1,0 +1,162 @@
+---
+title: Homelab
+bannerTitle: Homelab Projects
+subtitle: Virtualization, Networking, and Services
+description: Duncan Chestnut's homelab — pfSense firewall, WireGuard VPN, Docker services, Home Assistant, self-hosted AI, and 3D printing.
+active: homelab
+---
+{{> head}}
+{{> navbar}}
+{{> header}}
+
+    <div class="content-container">
+
+        <p>
+            My homelab is a small but mighty stack of self-hosted services: a dedicated firewall/router, a Docker host
+            for containerized services, home automation via HomeAssistant, a couple of 3D printers, and Arch Linux
+            desktop/laptops. The whole network is documented with a custom tooling suite so I always know what is
+            running where.
+        </p>
+
+        <h2>Network &amp; Security</h2>
+        <div class="row">
+            <div class="col-half">
+                <div class="card">
+                    <h3>pfSense Firewall &amp; Routing</h3>
+                    <ul>
+                        <li>Edge router and firewall for the entire network, handling DNS, DHCP, firewall rules, and
+                            more.</li>
+                        <li>Encrypted DNS (DoT) and a hardened service posture &mdash; only necessary listeners are
+                            exposed.</li>
+                        <li>Runs <strong>HAProxy</strong> endpoints that front internal services behind virtual IPs,
+                            splitting traffic into public and private/protected tiers.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-half">
+                <div class="card">
+                    <h3>VPN &amp; Remote Access</h3>
+                    <ul>
+                        <li><strong>WireGuard</strong> &mdash; enables personal remote access and also a site-to-site
+                            tunnel
+                            connecting to a friend's network for shared service hosting.</li>
+                        <li><strong>PIA</strong> &mdash; client VPN routes selected devices through an external provider
+                            for privacy.</li>
+                        <li>Mesh Wi-Fi access points for full home coverage and wireless network reliability.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <h2>Self-Hosted Services</h2>
+        <div class="row">
+            <div class="col-third">
+                <div class="card">
+                    <h3>Core Stack (Docker)</h3>
+                    <ul>
+                        <li><strong>Arcane</strong> &mdash; <strong>Portainer</strong></li>
+                        <li><strong>Pi-hole</strong> &mdash; network-wide DNS filtering and ad blocking.</li>
+                        <li><strong>SearXNG</strong> &mdash; a privacy-respecting self-hosted metasearch engine.</li>
+                        <li><strong>Heimdall</strong> &mdash; a service dashboards for quick links to services though I
+                            am moving to <strong>Homepage</strong> for a cleaner and more customizable
+                            dashboard experience.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-third">
+                <div class="card">
+                    <h3>Homelab Tooling</h3>
+                    <ul>
+                        <li><strong>Homelable</strong> &mdash; a self-built homelab documentation and network topology
+                            tool.</li>
+                        <li>Scans the network, inventories devices and services, and renders an interactive canvas of
+                            the topology.</li>
+                        <li><strong>MCP server</strong> so AI assistants can query and update the lab
+                            documentation directly.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-third">
+                <div class="card">
+                    <h3>Home Automation</h3>
+                    <ul>
+                        <li><strong>Home Assistant OS</strong> runs the automation hub, tying together devices across
+                            the network.</li>
+                        <li><strong>Scrypted</strong> acts as the NVR for security cameras, fronted through the reverse
+                            proxy.</li>
+                        <li>Smart home hardware including a wall control panel and connected peripherals.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <h2>AI &amp; 3D Printing</h2>
+        <div class="row">
+            <div class="col-half">
+                <div class="card">
+                    <h3>Self-Hosted AI</h3>
+                    <ul>
+                        <li><strong>Open WebUI</strong> &mdash; serves as the chat frontend for self-hosted language
+                            models.
+                        </li>
+                        <li><strong>llama-swap</strong> &mdash; </li>
+                        <li><strong>Strata</strong> &mdash; </li>
+                        <li>Inference runs on a remote server reachable over the WireGuard tunnel, keeping the heavy
+                            lifting off the local network.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-half">
+                <div class="card">
+                    <h3>3D Printing</h3>
+                    <ul>
+                        <li><strong>RatRig V-Core 3 400mm</strong> driven by Klipper-based <strong>ratos</strong>
+                            firmware on
+                            a single-board computer.</li>
+                        <li><strong>Mainsail</strong> web interface and <strong>Moonraker</strong> API for remote
+                            monitoring and control.</li>
+                        <li>A second printer rounds out the workshop, with slicer profiles and prints shared through my
+                            repos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2>Workstations &amp; Endpoints</h2>
+        <div class="row">
+            <div class="col-half">
+                <div class="card">
+                    <h3>Computing</h3>
+                    <ul>
+                        <li>Primary desktop and laptop both run <strong>Arch Linux</strong> (see the <a
+                                href="arch.html">Arch page</a>).</li>
+                        <li>A Windows-based HTPC for media, and a small Docker host running the container stack above.
+                        </li>
+                        <li><strong>KDE Connect</strong> links the desktop, laptop, and phone for notifications and
+                            clipboard sync.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-half">
+                <div class="card">
+                    <h3>Technology Stack</h3>
+                    <ul class="skill-list">
+                        <li>pfSense</li>
+                        <li>HAProxy</li>
+                        <li>Docker</li>
+                        <li>WireGuard</li>
+                        <li>OpenVPN</li>
+                        <li>Pi-hole</li>
+                        <li>Vaultwarden</li>
+                        <li>SearXNG</li>
+                        <li>Home Assistant</li>
+                        <li>Scrypted</li>
+                        <li>Klipper</li>
+                        <li>Arch Linux</li>
+                        <li>Debian</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{{> footer}}
