@@ -1,11 +1,17 @@
 /* =========================================
    1. BASICS
    ========================================= */
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
-html, body {
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
     width: 100%;
-    overflow-x: hidden; /* Prevents horizontal scroll from banner scaling */
     margin: 0;
     padding: 0;
 }
@@ -19,7 +25,8 @@ body {
 
 /* GLOBAL LINKS: GDuncan text with a solid blue underline */
 a {
-    color: #ccc;           /* Matches body text so links flow naturally */
+    color: #ccc;
+    /* Matches body text so links flow naturally */
     font-weight: 500;
     text-decoration: underline;
     text-decoration-color: #68a4ff;
@@ -38,49 +45,67 @@ a:hover {
    ========================================= */
 .navbar {
     position: fixed;
-    top: 0; left: 0; width: 100%; height: 3.5em;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3.5em;
     background-color: rgba(0, 0, 0, 0.9);
     z-index: 1000;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
     text-align: center;
 }
 
 .navbar ul {
-    margin: 0 auto; padding: 0; list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
     display: inline-block;
 }
 
-.navbar li { float: left; }
+.navbar li {
+    float: left;
+}
 
 .navbar a {
     display: block;
     line-height: 3.5em;
     padding: 0 1.5em;
-    color: white;          /* Override global gDuncan */
+    color: white;
+    /* Override global gDuncan */
     font-weight: bold;
-    text-decoration: none; /* No underline in navbar */
+    text-decoration: none;
+    /* No underline in navbar */
 }
 
-.navbar a:hover, .navbar a.active { background-color: rgba(255, 255, 255, 0.15); }
+.navbar a:hover,
+.navbar a.active {
+    background-color: rgba(255, 255, 255, 0.15);
+}
 
 /* Github Icon Container */
 .nav-icon-right {
-    position: absolute; 
-    top: 0; 
-    right: 0; 
-    height: 100%;        /* Fill navbar height */
-    display: flex;       /* Use Flexbox for alignment */
-    align-items: center; /* Perfect vertical center */
-    padding-right: 15px; /* Add breathing room from the edge */
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    /* Fill navbar height */
+    display: flex;
+    /* Use Flexbox for alignment */
+    align-items: center;
+    /* Perfect vertical center */
+    padding-right: 15px;
+    /* Add breathing room from the edge */
 }
 
 .nav-icon-right a {
-    display: flex;       /* Make link a flex container too */
+    display: flex;
+    /* Make link a flex container too */
     align-items: center;
-    padding: 0 10px;     /* Clickable area width */
+    padding: 0 10px;
+    /* Clickable area width */
     height: 100%;
     /* No underline needed for the icon */
-    text-decoration: none; 
+    text-decoration: none;
     border-bottom: none;
 }
 
@@ -102,7 +127,8 @@ a:hover {
     position: relative;
     width: 100%;
     height: 50vh;
-    overflow: hidden; /* Clips the blurred banner edges */
+    overflow: hidden;
+    /* Clips the blurred banner edges */
     background: #181818;
 }
 
@@ -113,31 +139,36 @@ a:hover {
 
 .banner {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-size: cover;
     background-position: center;
     opacity: 0.6;
     filter: blur(4px);
     -webkit-filter: blur(4px);
-    
+
     /* Scale up slightly so the blurred edges don't show white borders */
-    transform: scale(1.05); 
+    transform: scale(1.05);
     -webkit-transform: scale(1.05);
 }
 
 .banner-text {
     position: absolute;
-    top: 50%; left: 50%;
+    top: 50%;
+    left: 50%;
     transform: translate(-50%, -50%);
     -webkit-transform: translate(-50%, -50%);
-    
+
     /* Offset to visually center the text in the visible space below the navbar */
-    margin-top: 1.75em; 
-    
-    width: 90%; max-width: 1000px;
+    margin-top: 1.75em;
+
+    width: 90%;
+    max-width: 1000px;
     text-align: center;
     z-index: 10;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     pointer-events: none;
 }
 
@@ -151,7 +182,9 @@ a:hover {
 }
 
 @media (min-width: 768px) {
-    .banner-text h1 { font-size: 4em; }
+    .banner-text h1 {
+        font-size: 4em;
+    }
 }
 
 .banner-text h2 {
@@ -161,11 +194,51 @@ a:hover {
     color: #ddd;
 }
 
-.banner-home { background-image: url('../img/hdd.jpg'); }
-.banner-about { background-image: url('../img/about.jpg'); }
-.banner-hobbies { background-image: url('../img/hobbies.jpg'); }
-.banner-hardware { background-image: url('../img/hardware.jpg'); }
-.banner-arch { background-image: url('../img/arch.png'); }
+/* Animated site banner: slow-drifting "network glow" gradients + faint
+   schematic grid, shared by every page. Pure CSS — no image asset, no
+   licensing, no EXIF data. */
+.banner-glow {
+    background:
+        radial-gradient(ellipse 90% 70% at 15% 25%, rgba(104, 164, 255, 0.22), transparent 65%),
+        radial-gradient(ellipse 80% 60% at 85% 75%, rgba(57, 211, 83, 0.12), transparent 65%),
+        radial-gradient(ellipse 70% 55% at 70% 15%, rgba(155, 120, 255, 0.16), transparent 65%),
+        linear-gradient(160deg, #10141b 0%, #161c26 50%, #10141b 100%);
+    background-size: 220% 220%, 200% 200%, 200% 200%, 100% 100%;
+    background-position: 0% 0%, 100% 100%, 50% 0%, 0 0;
+    animation: banner-drift 36s ease-in-out infinite alternate;
+}
+
+@keyframes banner-drift {
+    0% {
+        background-position: 0% 0%, 100% 100%, 50% 0%, 0 0;
+    }
+
+    50% {
+        background-position: 60% 40%, 30% 60%, 80% 60%, 0 0;
+    }
+
+    100% {
+        background-position: 100% 80%, 0% 20%, 10% 90%, 0 0;
+    }
+}
+
+/* Faint blueprint grid overlay, blurred along with the banner by .banner's filter */
+.banner-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(104, 164, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(104, 164, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-glow {
+        animation: none;
+    }
+}
 
 /* =========================================
    4. LAYOUT & CARDS
@@ -184,18 +257,27 @@ h2 {
     color: #fff;
 }
 
-p { line-height: 1.6; margin-bottom: 1.5em; color: #ccc; }
+p {
+    line-height: 1.6;
+    margin-bottom: 1.5em;
+    color: #ccc;
+}
+
+.text-center {
+    text-align: center;
+}
 
 /* Grid System */
 .row {
-    display: -webkit-flex; 
+    display: -webkit-flex;
     display: flex;
     -webkit-flex-wrap: wrap;
     flex-wrap: wrap;
     margin: 0 -15px;
 }
 
-.col-half, .col-third {
+.col-half,
+.col-third {
     padding: 0 15px;
     margin-bottom: 20px;
     display: -webkit-flex;
@@ -204,8 +286,13 @@ p { line-height: 1.6; margin-bottom: 1.5em; color: #ccc; }
     flex-direction: column;
 }
 
-.col-half { width: 50%; }
-.col-third { width: 33.33%; }
+.col-half {
+    width: 50%;
+}
+
+.col-third {
+    width: 33.33%;
+}
 
 /* Card System */
 .card {
@@ -213,11 +300,11 @@ p { line-height: 1.6; margin-bottom: 1.5em; color: #ccc; }
     border: 1px solid #333;
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     transition: transform 0.2s, background 0.2s, border-color 0.2s;
-    
+
     /* Ensures cards in the same row are equal height */
-    -webkit-flex: 1; 
+    -webkit-flex: 1;
     flex: 1;
     display: -webkit-flex;
     display: flex;
@@ -225,48 +312,48 @@ p { line-height: 1.6; margin-bottom: 1.5em; color: #ccc; }
     flex-direction: column;
 }
 
-.card h3 { 
-    margin-top: 0; 
-    color: #68a4ff; 
+.card h3 {
+    margin-top: 0;
+    color: #68a4ff;
 }
 
 /* Links inside cards inherit the Global Link Style (GDuncan + Blue Underline) */
 
-.card ul { 
-    padding-left: 20px; 
-    color: #ccc; 
-    margin-top: 0; 
+.card ul {
+    padding-left: 20px;
+    color: #ccc;
+    margin-top: 0;
 }
 
-.card li { 
-    margin-bottom: 12px; 
-    line-height: 1.6;    
+.card li {
+    margin-bottom: 12px;
+    line-height: 1.6;
 }
 
 /* Home Page Card Links */
 /* Wraps the whole card, so we must remove the global underline */
-a.card-link { 
-    display: -webkit-flex; 
-    display: flex; 
-    -webkit-flex: 1; 
-    flex: 1; 
-    text-decoration: none; 
-    color: #ccc; 
+a.card-link {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1;
+    flex: 1;
+    text-decoration: none;
+    color: #ccc;
 }
 
 a.card-link .card:hover {
     background: #2a2a2a;
     transform: translateY(-3px);
-    border-color: #68a4ff; 
+    border-color: #68a4ff;
 }
 
 /* "View Specs" text at the bottom */
 .card-cta {
     color: #68a4ff;
     font-weight: bold;
-    margin-top: auto; 
+    margin-top: auto;
     display: block;
-    padding-top: 15px; 
+    padding-top: 15px;
 }
 
 a.card-link:hover .card-cta {
@@ -274,7 +361,12 @@ a.card-link:hover .card-cta {
 }
 
 /* Skill Badges */
-.skill-list { list-style: none; padding: 0; margin: 0; }
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
 .skill-list li {
     display: inline-block;
     background: #333;
@@ -290,17 +382,32 @@ a.card-link:hover .card-cta {
    5. RESPONSIVE
    ========================================= */
 @media (max-width: 768px) {
-    .col-half, .col-third { width: 100%; }
-    .banner-text h1 { font-size: 2em; }
-    .navbar { text-align: left; padding-left: 10px; }
+
+    .col-half,
+    .col-third {
+        width: 100%;
+    }
+
+    .banner-text h1 {
+        font-size: 2em;
+    }
+
+    .navbar {
+        text-align: left;
+        padding-left: 10px;
+    }
 }
 
 .watermark {
-  position: fixed;        /* stays on screen */
-  bottom: 10px;           /* distance from bottom */
-  width: 100%;
-  text-align: center;
-  font-size: 14px;
-  color: rgba(100, 100, 100, 0.3); /* transparent watermark effect */
-  pointer-events: none;   /* prevents blocking clicks */
+    position: fixed;
+    /* stays on screen */
+    bottom: 10px;
+    /* distance from bottom */
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(100, 100, 100, 0.3);
+    /* transparent watermark effect */
+    pointer-events: none;
+    /* prevents blocking clicks */
 }
