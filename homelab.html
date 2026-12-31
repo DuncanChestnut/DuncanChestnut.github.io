@@ -1,0 +1,181 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Duncan Chestnut | Homelab</title><meta name=description content="Duncan Chestnut's homelab — pfSense firewall, WireGuard VPN, Docker services, Home Assistant, self-hosted AI, and 3D printing."><meta property=og:type content=website><meta property=og:title content="Duncan Chestnut | Homelab"><meta property=og:description content="Duncan Chestnut's homelab — pfSense firewall, WireGuard VPN, Docker services, Home Assistant, self-hosted AI, and 3D printing."><meta property=og:url content=https://duncanchestnut.github.io/homelab.html><meta name=twitter:card content=summary><meta name=twitter:title content="Duncan Chestnut | Homelab"><meta name=twitter:description content="Duncan Chestnut's homelab — pfSense firewall, WireGuard VPN, Docker services, Home Assistant, self-hosted AI, and 3D printing."><link rel=stylesheet type=text/css href="assets/css/style.css?v=8fef2d5"><link rel="shortcut icon" href=assets/img/favicon.png type=image/x-icon></head><body>
+    <div class=navbar>
+        <ul>
+            <li><a href=index.html>Home</a></li>
+            <li><a href=about.html>About</a></li>
+            <li><a href=homelab.html class=active>Homelab</a></li>
+            <li><a href=arch.html>Arch</a></li>
+            <li><a href=hobbies.html>Hobbies</a></li>
+        </ul>
+        <div class=nav-icon-right>
+            <a href=https://github.com/DuncanChestnut target=_blank aria-label="GitHub Profile" title="My GitHub Profile">
+                <svg viewBox="0 0 24 24" width=24 height=24 fill=currentColor aria-hidden=true>
+                    <path d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z">
+                    </path>
+                </svg>
+            </a>
+        </div>
+    </div>
+    <div class=header-container>
+        <div class="banner banner-glow"></div>
+        <div class=banner-text>
+            <h1>Homelab Projects</h1>
+            <h2>Virtualization, Networking, and Services</h2>
+        </div>
+    </div>
+
+    <div class=content-container>
+
+        <p>
+            My homelab is a small but mighty stack of self-hosted services: a dedicated firewall/router, a Docker host
+            for containerized services, home automation via HomeAssistant, a couple of 3D printers, and Arch Linux
+            desktop/laptops. The whole network is documented with a custom tooling suite so I always know what is
+            running where.
+        </p>
+
+        <h2>Network & Security</h2>
+        <div class=row>
+            <div class=col-half>
+                <div class=card>
+                    <h3>pfSense Firewall & Routing</h3>
+                    <ul>
+                        <li>Edge router and firewall for the entire network, handling DNS, DHCP, firewall rules, and
+                            more.</li>
+                        <li>Encrypted DNS (DoT) and a hardened service posture — only necessary listeners are
+                            exposed.</li>
+                        <li>Runs <strong>HAProxy</strong> endpoints that front internal services behind virtual IPs,
+                            splitting traffic into public and private/protected tiers.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class=col-half>
+                <div class=card>
+                    <h3>VPN & Remote Access</h3>
+                    <ul>
+                        <li><strong>WireGuard</strong> — enables personal remote access and also a site-to-site
+                            tunnel
+                            connecting to a friend's network for shared service hosting.</li>
+                        <li><strong>PIA</strong> — client VPN routes selected devices through an external provider
+                            for privacy.</li>
+                        <li>Mesh Wi-Fi access points for full home coverage and wireless network reliability.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <h2>Self-Hosted Services</h2>
+        <div class=row>
+            <div class=col-third>
+                <div class=card>
+                    <h3>Core Stack (Docker)</h3>
+                    <ul>
+                        <li><strong>Arcane</strong> — <strong>Portainer</strong></li>
+                        <li><strong>Pi-hole</strong> — network-wide DNS filtering and ad blocking.</li>
+                        <li><strong>SearXNG</strong> — a privacy-respecting self-hosted metasearch engine.</li>
+                        <li><strong>Heimdall</strong> — a service dashboards for quick links to services though I
+                            am moving to <strong>Homepage</strong> for a cleaner and more customizable
+                            dashboard experience.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class=col-third>
+                <div class=card>
+                    <h3>Homelab Tooling</h3>
+                    <ul>
+                        <li><strong>Homelable</strong> — a self-built homelab documentation and network topology
+                            tool.</li>
+                        <li>Scans the network, inventories devices and services, and renders an interactive canvas of
+                            the topology.</li>
+                        <li><strong>MCP server</strong> so AI assistants can query and update the lab
+                            documentation directly.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class=col-third>
+                <div class=card>
+                    <h3>Home Automation</h3>
+                    <ul>
+                        <li><strong>Home Assistant OS</strong> runs the automation hub, tying together devices across
+                            the network.</li>
+                        <li><strong>Scrypted</strong> acts as the NVR for security cameras, fronted through the reverse
+                            proxy.</li>
+                        <li>Smart home hardware including a wall control panel and connected peripherals.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <h2>AI & 3D Printing</h2>
+        <div class=row>
+            <div class=col-half>
+                <div class=card>
+                    <h3>Self-Hosted AI</h3>
+                    <ul>
+                        <li><strong>Open WebUI</strong> — serves as the chat frontend for self-hosted language
+                            models.
+                        </li>
+                        <li><strong>llama-swap</strong> — </li>
+                        <li><strong>Strata</strong> — </li>
+                        <li>Inference runs on a remote server reachable over the WireGuard tunnel, keeping the heavy
+                            lifting off the local network.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class=col-half>
+                <div class=card>
+                    <h3>3D Printing</h3>
+                    <ul>
+                        <li><strong>RatRig V-Core 3 400mm</strong> driven by Klipper-based <strong>ratos</strong>
+                            firmware on
+                            a single-board computer.</li>
+                        <li><strong>Mainsail</strong> web interface and <strong>Moonraker</strong> API for remote
+                            monitoring and control.</li>
+                        <li>A second printer rounds out the workshop, with slicer profiles and prints shared through my
+                            repos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2>Workstations & Endpoints</h2>
+        <div class=row>
+            <div class=col-half>
+                <div class=card>
+                    <h3>Computing</h3>
+                    <ul>
+                        <li>Primary desktop and laptop both run <strong>Arch Linux</strong> (see the <a href=arch.html>Arch page</a>).</li>
+                        <li>A Windows-based HTPC for media, and a small Docker host running the container stack above.
+                        </li>
+                        <li><strong>KDE Connect</strong> links the desktop, laptop, and phone for notifications and
+                            clipboard sync.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class=col-half>
+                <div class=card>
+                    <h3>Technology Stack</h3>
+                    <ul class=skill-list>
+                        <li>pfSense</li>
+                        <li>HAProxy</li>
+                        <li>Docker</li>
+                        <li>WireGuard</li>
+                        <li>OpenVPN</li>
+                        <li>Pi-hole</li>
+                        <li>Vaultwarden</li>
+                        <li>SearXNG</li>
+                        <li>Home Assistant</li>
+                        <li>Scrypted</li>
+                        <li>Klipper</li>
+                        <li>Arch Linux</li>
+                        <li>Debian</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class=watermark>
+        © 2026 Duncan Chestnut. All rights reserved.
+    </div>
+
+
+</body></html>
