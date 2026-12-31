@@ -9,6 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const TEMPLATES_DIR = path.join(ROOT, 'src', 'templates');
@@ -17,6 +18,18 @@ const OUT_DIR = path.join(ROOT, 'public');
 const SITE_URL = 'https://duncanchestnut.github.io';
 
 const NAV_PAGES = ['index', 'about', 'homelab', 'arch', 'hobbies'];
+
+// Cache-busting token for static assets: the short git SHA when available
+// (so the URL only changes when the build actually changes), otherwise a
+// build timestamp.
+function getBuildId() {
+    try {
+        return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+            .toString().trim();
+    } catch {
+        return String(Date.now());
+    }
+}
 
 function parseFrontmatter(source) {
     const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -63,6 +76,7 @@ function buildPage(templateFile) {
         OG_URL: `${SITE_URL}/${page}.html`,
         YEAR: String(new Date().getFullYear()),
         HEADER_MODIFIER: meta.header === 'home' ? ' home' : '',
+        BUILD_ID: getBuildId(),
     };
 
     // Only the current page's nav link gets class="active"
